@@ -1,3 +1,58 @@
+# 🆕 v2.6.0 视觉增强版 · 安装与导入 Blender 指南
+
+> 本版本由 v2.5.1 单文件升级而来，代码已按职责拆分为 `TrailPrint3D/` 插件包，版本号 **2.6.0**。
+> 新增：鲜艳程序化配色、高程分层设色、湖面波光与几何波纹、OSM 真实 3D 建筑、场景光影优化。
+
+## 一、先移除旧版插件（重要）
+
+如果你之前通过「安装...」装过单文件 `TrailPrint3D_2_5_1_CN.py`，请先卸载，否则会和新版冲突：
+
+1. Blender → **编辑 (Edit) → 偏好设置 (Preferences) → 插件 (Add-ons)**
+2. 搜索 `TrailPrint3D`，取消勾选旧版，点「移除 (Remove)」
+3. 重启 Blender，避免旧模块残留在内存里
+
+## 二、安装新版（二选一）
+
+### 方式 A：复制文件夹（推荐，改代码最方便）
+
+1. 把本仓库的 `TrailPrint3D` **整个文件夹**复制到 Blender 插件目录：
+   - Windows：`C:\Users\<你的用户名>\AppData\Roaming\Blender Foundation\Blender\4.5\scripts\addons\`
+   - 不确定路径时：偏好设置 → 插件 → 右上角齿轮/下拉箭头 → 「打开插件文件夹」
+2. 回到 偏好设置 → 插件 → 点「从磁盘安装 / 刷新」，勾选 **轨迹3D打印 (TrailPrint3D)**（版本显示 2.6.0）
+
+### 方式 B：压缩成 zip 安装
+
+1. 打开 `TrailPrint3D` 文件夹，**全选里面的 `__init__.py` 和所有 `.py` 文件**压缩成 `TrailPrint3D.zip`
+   - 注意：zip 第一层要直接看到 `__init__.py`，**不要多套一层 `TrailPrint3D/` 目录**
+2. 偏好设置 → 插件 → 「安装...」→ 选这个 zip → 勾选启用
+
+## 三、开始使用与新增开关
+
+1. 回到 3D 视图，按 `N` 打开右侧边栏 → **TrailPrint3D** 选项卡
+2. 选好 GPX 文件与导出目录，点「点击生成模型」
+3. 新增效果开关位置：
+   - **高级功能 → 地图元素包含**
+     - 水体设置 → `湖面波纹高度 (mm)`（默认 0.25，填 0 关闭）
+     - 建筑/城市设置 → `生成真实 3D 建筑`（默认开）、`建筑高度倍率`、`最小建筑面积`
+   - **高级功能 → 后期处理**
+     - `自动高程分层设色`、`优化场景光影`、`山脉上色阈值`
+
+## 四、拆分后的代码结构（改代码看这里）
+
+| 文件 | 负责什么 |
+|---|---|
+| `TrailPrint3D/materials.py` | 配色、材质节点、水面波光、高程分层设色、场景光影 |
+| `TrailPrint3D/osm.py` | OSM 抓取、湖泊/森林/城市、湖面波纹、真实 3D 建筑 |
+| `TrailPrint3D/generator.py` | 主生成流程串联 |
+| `TrailPrint3D/ui.py` | 参数定义、按钮、面板 |
+| `TrailPrint3D/geometry.py` | 底座形状、轨迹曲线、铭牌文字 |
+| `TrailPrint3D/gpx_elevation.py` | GPX/IGC 解析、高程 API 与缓存 |
+| `TrailPrint3D/utils.py` | 坐标转换、导出、通用工具 |
+| `TrailPrint3D/state.py` | 生成期共享状态 |
+| `TrailPrint3D/constants.py` | 版本号、Overpass 镜像等常量 |
+
+---
+
 # 🏔️ TrailPrint3D v2.5.1 - CN Enhanced Edition
 
 ## 🌟 Special Tribute to the Original Author
